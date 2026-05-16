@@ -87,3 +87,4 @@ vercel --prod
 ## Important security note
 
 Never put your OpenAI API key directly in frontend code. This app keeps the key server-side in `app/api/generate/route.js`.
+# Caption-App
