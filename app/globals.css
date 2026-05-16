@@ -1,0 +1,250 @@
+:root {
+  --bg: #100f18;
+  --card: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text: #f7f2ff;
+  --muted: #bdb5ce;
+  --accent: #f6d78b;
+  --accent-strong: #ffe7a8;
+  --danger: #ffb7b7;
+  --input: rgba(255, 255, 255, 0.1);
+  --shadow: 0 24px 90px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(246, 215, 139, 0.25), transparent 32rem),
+    radial-gradient(circle at bottom right, rgba(126, 87, 255, 0.18), transparent 34rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.hero-card,
+.result-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-card {
+  padding: 36px;
+}
+
+.result-card {
+  padding: 28px;
+  min-height: 620px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1;
+}
+
+h1 {
+  margin-top: 14px;
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  letter-spacing: -0.08em;
+}
+
+h2 {
+  margin-top: 8px;
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  max-width: 650px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.generator-form {
+  margin-top: 34px;
+  display: grid;
+  gap: 18px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span,
+.checkbox-row span {
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+textarea,
+select {
+  width: 100%;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  outline: none;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(246, 215, 139, 0.12);
+}
+
+select option {
+  color: #121212;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+}
+
+.primary-button {
+  width: fit-content;
+  min-width: 190px;
+  padding: 15px 22px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #1a1322;
+  font-weight: 800;
+  box-shadow: 0 14px 40px rgba(246, 215, 139, 0.22);
+}
+
+.secondary-button {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+.primary-button:hover:not(:disabled),
+.secondary-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.caption-output,
+.empty-state,
+.error-box {
+  margin-top: 26px;
+  border-radius: 24px;
+  padding: 22px;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+.caption-output {
+  min-height: 420px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.empty-state {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--card-border);
+}
+
+.error-box {
+  color: var(--danger);
+  background: rgba(255, 77, 77, 0.08);
+  border: 1px solid rgba(255, 77, 77, 0.18);
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+    padding: 28px 0;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card,
+  .result-card {
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  .result-card {
+    min-height: auto;
+  }
+}

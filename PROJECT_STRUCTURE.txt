@@ -1,0 +1,14 @@
+ai-caption-generator/
+├── app/
+│   ├── api/
+│   │   └── generate/
+│   │       └── route.js
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+├── .env.example
+├── .gitignore
+├── next.config.mjs
+├── package.json
+├── PROJECT_STRUCTURE.txt
+└── README.md
